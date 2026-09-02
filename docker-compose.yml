@@ -6,6 +6,7 @@ services:
       - "8086:3000"
     environment:
       - PORT=3000
+      - NODE_OPTIONS=--unhandled-rejections=warn
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/health"]
